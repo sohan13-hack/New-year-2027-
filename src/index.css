@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    background-color: #0C0924;
+    color: #F8FAFC;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Scrapbook Glassmorphism & Tactile Sticker Shadows */
+.rewind-glass {
+  background: linear-gradient(155deg, rgba(22, 18, 56, 0.78) 0%, rgba(12, 10, 34, 0.86) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.sticker-shadow {
+  filter: drop-shadow(0 10px 0 rgba(10, 8, 28, 0.42)) drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35));
+}
+
+.sticker-badge {
+  box-shadow: 0 5px 0 rgba(9, 7, 24, 0.55);
+}
+
+/* Gift Box Wobble */
+@keyframes gift-wobble {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg) scale(1);
+  }
+  20% {
+    transform: translate3d(0, -8px, 0) rotate(4deg) scale(1.03);
+  }
+  40% {
+    transform: translate3d(0, -2px, 0) rotate(-4deg) scale(0.99);
+  }
+  60% {
+    transform: translate3d(0, -10px, 0) rotate(3deg) scale(1.04);
+  }
+  80% {
+    transform: translate3d(0, -3px, 0) rotate(-2deg) scale(1);
+  }
+}
+
+.animate-gift-wobble {
+  animation: gift-wobble 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Basketball Dribble & Kid Bounce */
+@keyframes ball-dribble {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) scaleY(1) scaleX(1);
+  }
+  45% {
+    transform: translate3d(0, 54px, 0) scaleY(0.96) scaleX(1.04);
+  }
+  52% {
+    transform: translate3d(0, 60px, 0) scaleY(0.78) scaleX(1.2);
+  }
+  62% {
+    transform: translate3d(0, 44px, 0) scaleY(1.05) scaleX(0.95);
+  }
+}
+
+.animate-ball-dribble {
+  animation: ball-dribble 0.78s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+@keyframes huss-pop {
+  0%, 40%, 100% {
+    transform: translate3d(0, 8px, 0) scale(0.78) rotate(-6deg);
+    opacity: 0.25;
+  }
+  52% {
+    transform: translate3d(0, -12px, 0) scale(1.16) rotate(4deg);
+    opacity: 1;
+  }
+  75% {
+    transform: translate3d(0, -4px, 0) scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+}
+
+.animate-huss-pop {
+  animation: huss-pop 0.78s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes kid-groove {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.animate-kid-groove {
+  animation: kid-groove 0.78s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Six Seven Seesaw Bounce */
+@keyframes seesaw-six {
+  0%, 100% {
+    transform: translate3d(0, -22px, 0) rotate(-9deg) scale(1.06);
+  }
+  50% {
+    transform: translate3d(0, 18px, 0) rotate(5deg) scale(0.95);
+  }
+}
+
+@keyframes seesaw-seven {
+  0%, 100% {
+    transform: translate3d(0, 18px, 0) rotate(-5deg) scale(0.95);
+  }
+  50% {
+    transform: translate3d(0, -22px, 0) rotate(9deg) scale(1.06);
+  }
+}
+
+.animate-seesaw-six {
+  animation: seesaw-six 1.15s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.animate-seesaw-seven {
+  animation: seesaw-seven 1.15s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+/* Golden Boot Spin on Podium */
+@keyframes boot-spin {
+  0% {
+    transform: rotateY(0deg) translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: rotateY(180deg) translate3d(0, -10px, 0);
+  }
+  100% {
+    transform: rotateY(360deg) translate3d(0, 0px, 0);
+  }
+}
+
+.animate-boot-spin {
+  animation: boot-spin 3.8s linear infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Trophy Float */
+@keyframes trophy-shine {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(2deg) scale(1.04);
+  }
+}
+
+.animate-trophy-shine {
+  animation: trophy-shine 2.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Slide Enter Transition */
+@keyframes slide-pop-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-pop-in 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  .animate-gift-wobble,
+  .animate-ball-dribble,
+  .animate-huss-pop,
+  .animate-kid-groove,
+  .animate-seesaw-six,
+  .animate-seesaw-seven,
+  .animate-boot-spin,
+  .animate-trophy-shine,
+  .animate-slide-in {
+    animation: none !important;
+  }
+}

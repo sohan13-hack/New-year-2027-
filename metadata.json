@@ -1,0 +1,6 @@
+{
+  "name": "To the Moon and Into 2027",
+  "description": "An animated New Year's Eve greeting card celebrating Artemis II and welcoming 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
